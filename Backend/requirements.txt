@@ -1,0 +1,9 @@
+fastapi==0.100.0
+uvicorn[standard]==0.22.0
+python-dotenv==1.0.0
+sentence-transformers==2.2.2
+pinecone-client==2.2.2
+pypdf2==3.0.0
+python-docx==0.8.11
+llama-cpp-python==0.1.73
+numpy==1.26.0

@@ -1,0 +1,21 @@
+version: "3.8"
+services:
+  backend:
+    build: .
+    container_name: healthcare_backend
+    volumes:
+      - ./backend/app:/app/app:ro
+      - ./uploads:/uploads
+      - ./models:/models   # mount your local Llama model(s) here
+      - ./pinecone_meta.json:/app/pinecone_meta.json
+    environment:
+      - LOCAL_MODEL_PATH=/models/llama-3-1-8b.gguf  # change to your model filename
+      - PINECONE_API_KEY=${PINECONE_API_KEY}
+      - PINECONE_ENV=${PINECONE_ENV}
+      - PINECONE_INDEX=healthcare-docs
+      - UPLOAD_DIR=/uploads
+      - EMBEDDING_MODEL=all-MiniLM-L6-v2
+      - LLAMA_THREADS=8
+    ports:
+      - "8000:8000"
+    restart: unless-stopped
